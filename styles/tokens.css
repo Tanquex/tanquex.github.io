@@ -1,0 +1,192 @@
+@layer reset, tokens, base, layout, components, motion, utilities;
+
+@layer tokens {
+  :root {
+    /* Typography */
+    --font-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+    /* Type scale (max <= 2.5 * min for WCAG 200% zoom compliance) */
+    --text-xs: 0.78rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-md: clamp(1rem, 0.94rem + 0.35vw, 1.18rem);
+    --text-lg: clamp(1.15rem, 1rem + 0.7vw, 1.5rem);
+    --text-xl: clamp(1.45rem, 1.1rem + 1.4vw, 2.25rem);
+    --text-2xl: clamp(1.85rem, 1.25rem + 2.4vw, 3.15rem);
+    --text-hero: clamp(2.2rem, 1.35rem + 3.4vw, 4.35rem);
+
+    /* Spacing & radii */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4.5rem;
+    --radius-sm: 0.5rem;
+    --radius-md: 0.875rem;
+    --radius-lg: 1.25rem;
+    --radius-xl: 1.75rem;
+    --radius-pill: 999px;
+
+    /* Raw palette tokens */
+    --canvas-light: #F6F5F0;
+    --canvas-dark: #0B0D12;
+    --surface-light: #FFFFFF;
+    --surface-dark: #121620;
+    --surface-elevated-light: #ECEAE1;
+    --surface-elevated-dark: #181E2C;
+    --surface-glass-light: rgba(246, 245, 240, 0.94);
+    --surface-glass-dark: rgba(11, 13, 18, 0.9);
+
+    --border-light: rgba(18, 21, 28, 0.18);
+    --border-dark: rgba(255, 255, 255, 0.14);
+    --border-strong-light: rgba(18, 21, 28, 0.34);
+    --border-strong-dark: rgba(255, 255, 255, 0.28);
+
+    --text-light: #12151C;
+    --text-dark: #F4F6FA;
+    --text-muted-light: #475161;
+    --text-muted-dark: #A8B3C7;
+
+    --accent-light: #047857;
+    --accent-dark: #10E5A5;
+    --accent-ink-light: #FFFFFF;
+    --accent-ink-dark: #05231A;
+    --accent-soft-light: rgba(4, 120, 87, 0.11);
+    --accent-soft-dark: rgba(16, 229, 165, 0.13);
+
+    --secondary-light: #B45309;
+    --secondary-dark: #F5A524;
+    --secondary-soft-light: rgba(180, 83, 9, 0.11);
+    --secondary-soft-dark: rgba(245, 165, 36, 0.14);
+
+    --code-bg-light: #141923;
+    --code-bg-dark: #090C12;
+    --code-fg: #E6EDF7;
+
+    --shadow-light: 0 18px 45px -24px rgba(18, 21, 28, 0.22);
+    --shadow-dark: 0 24px 56px -26px rgba(0, 0, 0, 0.72);
+
+    /* Fallback defaults (light) */
+    --canvas: var(--canvas-light);
+    --surface: var(--surface-light);
+    --surface-elevated: var(--surface-elevated-light);
+    --surface-glass: var(--surface-glass-light);
+    --border: var(--border-light);
+    --border-strong: var(--border-strong-light);
+    --text: var(--text-light);
+    --text-muted: var(--text-muted-light);
+    --accent: var(--accent-light);
+    --accent-ink: var(--accent-ink-light);
+    --accent-soft: var(--accent-soft-light);
+    --secondary: var(--secondary-light);
+    --secondary-soft: var(--secondary-soft-light);
+    --code-bg: var(--code-bg-light);
+    --shadow-card: var(--shadow-light);
+    --scrollbar-track: #E5E3D8;
+    --scrollbar-thumb: #687282;
+
+    /* System dark fallback when light-dark() is unsupported */
+    @media (prefers-color-scheme: dark) {
+      --canvas: var(--canvas-dark);
+      --surface: var(--surface-dark);
+      --surface-elevated: var(--surface-elevated-dark);
+      --surface-glass: var(--surface-glass-dark);
+      --border: var(--border-dark);
+      --border-strong: var(--border-strong-dark);
+      --text: var(--text-dark);
+      --text-muted: var(--text-muted-dark);
+      --accent: var(--accent-dark);
+      --accent-ink: var(--accent-ink-dark);
+      --accent-soft: var(--accent-soft-dark);
+      --secondary: var(--secondary-dark);
+      --secondary-soft: var(--secondary-soft-dark);
+      --code-bg: var(--code-bg-dark);
+      --shadow-card: var(--shadow-dark);
+      --scrollbar-track: #151A25;
+      --scrollbar-thumb: #6B7890;
+    }
+
+    /* Modern light-dark() semantic tokens */
+    @supports (color: light-dark(white, black)) {
+      --canvas: light-dark(var(--canvas-light), var(--canvas-dark));
+      --surface: light-dark(var(--surface-light), var(--surface-dark));
+      --surface-elevated: light-dark(var(--surface-elevated-light), var(--surface-elevated-dark));
+      --surface-glass: light-dark(var(--surface-glass-light), var(--surface-glass-dark));
+      --border: light-dark(var(--border-light), var(--border-dark));
+      --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+      --text: light-dark(var(--text-light), var(--text-dark));
+      --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+      --accent: light-dark(var(--accent-light), var(--accent-dark));
+      --accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
+      --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+      --secondary: light-dark(var(--secondary-light), var(--secondary-dark));
+      --secondary-soft: light-dark(var(--secondary-soft-light), var(--secondary-soft-dark));
+      --code-bg: light-dark(var(--code-bg-light), var(--code-bg-dark));
+      --shadow-card: light-dark(var(--shadow-light), var(--shadow-dark));
+      --scrollbar-track: light-dark(#E5E3D8, #151A25);
+      --scrollbar-thumb: light-dark(#687282, #6B7890);
+    }
+
+    /* Never hardcode light or dark as root default */
+    color-scheme: light dark;
+
+    &:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+    &:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
+    /* Fine-grained native UI theming */
+    accent-color: var(--accent);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+
+    /* Layout tokens */
+    --header-height: 4.5rem;
+    --container-max: 78rem;
+  }
+
+  /* Legacy scrollbar fallback for engines without scrollbar-color */
+  @supports not (scrollbar-color: auto) {
+    :root,
+    .scrollable-area {
+      scrollbar-width: auto;
+    }
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--scrollbar-track);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: 999px;
+    }
+  }
+
+  /* Forced Colors Mode (Windows High Contrast) */
+  @media (forced-colors: active) {
+    :root {
+      --canvas: Canvas;
+      --surface: Canvas;
+      --surface-elevated: Canvas;
+      --surface-glass: Canvas;
+      --border: ButtonBorder;
+      --border-strong: CanvasText;
+      --text: CanvasText;
+      --text-muted: CanvasText;
+      --accent: Highlight;
+      --accent-ink: HighlightText;
+      --accent-soft: Canvas;
+      --secondary: Highlight;
+      --secondary-soft: Canvas;
+      --shadow-card: none;
+    }
+  }
+}
