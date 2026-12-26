@@ -16,18 +16,20 @@ export const HUELLITAS_SPOTLIGHT = {
   kicker: 'Mi proyecto favorito · Dolores Hidalgo, Gto.',
   image: 'assets/project-huellitas.jpg',
   imageAlt: 'Ilustración de una huella luminosa esmeralda y ámbar sobre un mapa estilizado de Dolores Hidalgo al anochecer representando rescate y adopción responsable',
-  story: 'Es el proyecto al que más corazón le he puesto. Nació al ver cómo muchos reportes de perritos y gatitos perdidos o en adopción se perdían entre publicaciones desordenadas en redes sociales en Dolores Hidalgo. Decidí crear una plataforma web progresiva real donde cada animal tiene su expediente digital, las 138 colonias están mapeadas por código postal y cada adopción tiene seguimiento a los 7, 30 y 90 días.',
+  story: 'Es el proyecto al que más corazón le he puesto. Nació al ver cómo los reportes de perritos y gatitos perdidos o en adopción se perdían entre publicaciones desordenadas en redes sociales en Dolores Hidalgo. Quise crear un lugar real y cercano donde la comunidad pueda publicar con fotos, comentar, coordinarse por mensajería directa dentro de la app, recibir alertas al momento y darle seguimiento a cada adopción a los 7, 30 y 90 días.',
   stats: [
-    { value: '138', label: 'Colonias mapeadas en DH' },
-    { value: '14', label: 'Módulos de backend' },
-    { value: '7·30·90d', label: 'Seguimiento post-adopción' },
-    { value: '24/24', label: 'Tests pasando (Vitest + Jest)' },
+    { value: 'PWA', label: 'Instalable en celular' },
+    { value: 'Chat + Push', label: 'Mensajería y alertas' },
+    { value: 'OWASP', label: 'Login JWT y roles' },
+    { value: '7·30·90d', label: 'Seguimiento real' },
   ],
   highlights: [
-    'Frontend PWA en Angular 22 Zoneless, Signals y Tailwind CSS v4 con galería sin lag.',
-    'Backend modular en NestJS 11, PostgreSQL/Supabase, Docker Multi-Stage y estándares OWASP.',
-    'Verificación de adoptantes en 3 niveles, directorio de aliados veterinarios y muro vecinal.',
+    'Muro comunitario con publicaciones, fotos, comentarios, reacciones, mensajería directa dentro de la app y notificaciones que te llevan directo al reporte o chat.',
+    'Adopción responsable con verificación de adoptantes en 3 niveles, seguimiento post-adopción a 7, 30 y 90 días, avistamientos en cascada (<300 m) para animales heridos y grupos de cuidado compartido.',
+    'PWA instalable en Angular 22 + Signals + Web Push, conectada a una API modular de 17 módulos en NestJS 11 + PostgreSQL/Supabase con seguridad OWASP (JWT + refresh tokens revocables, bcrypt, RBAC, protección IDOR, rate limiting y bitácora inmutable).',
   ],
+  liveUrl: 'https://huellitas-unidas-dh.vercel.app',
+  liveNote: 'Frontend en Vercel activo. La API gratuita en Render puede estar en pausa temporal por límite mensual de horas.',
   frontendUrl: 'https://github.com/HuellitasUnidasDH/FrontHuellitas',
   orgUrl: 'https://github.com/HuellitasUnidasDH',
   v1Url: 'https://github.com/Tanquex/Huellitas-DH',
@@ -52,15 +54,17 @@ export const PROJECTS = [
     tone: 'emerald',
     image: 'assets/project-huellitas.jpg',
     imageAlt: 'Ilustración de una huella luminosa esmeralda y ámbar sobre un mapa estilizado de Dolores Hidalgo al anochecer representando rescate y adopción responsable',
-    summary: 'Mi proyecto con más propósito: una plataforma web progresiva para la adopción responsable, reporte geolocalizado de mascotas perdidas y seguimiento comunitario en Dolores Hidalgo, Guanajuato.',
-    architecture: 'Frontend PWA construido con Angular 22 (Standalone Components, Signals, Tailwind CSS v4, Vitest) desplegado en Vercel. API RESTful privada diseñada en NestJS 11 con 14 módulos de dominio, TypeORM, PostgreSQL en Supabase, Docker Multi-Stage en Alpine y estándares de seguridad OWASP (Helmet, Rate Limiting, RBAC y bitácora forense inmutable). Evolucionado a partir de la primera versión en Python/Flask.',
+    summary: 'Mi proyecto con más propósito: una app comunitaria tipo red social e instalable como PWA para publicar rescates, chatear directo entre vecinos y rescatistas, recibir notificaciones y acompañar adopciones responsables en Dolores Hidalgo.',
+    architecture: 'Pensada primero para las personas y respaldada por ingeniería sólida: Frontend PWA en Angular 22 (Standalone Components, Signals, Tailwind CSS v4, Vitest) desplegado en Vercel. API RESTful privada en NestJS 11 con 17 módulos (auth, pets, adoptions, lost-pets, messages, notifications, push, moderation, groups, medical-records, audit-log y más), TypeORM, PostgreSQL en Supabase, Docker Multi-Stage y seguridad OWASP.',
     highlights: [
-      'Catálogo territorial inteligente de las 138 colonias de Dolores Hidalgo con caché de 3 niveles (memoria + localStorage + shareReplay) y búsqueda por C.P.',
-      'Flujo de verificación de adoptantes en 3 niveles y seguimiento post-adopción automatizado a los 7, 30 y 90 días.',
-      'Muro comunitario con comentarios optimistas en 0ms, reportes de extravío con avistamientos en cascada y galería lightbox ultra-rápida con URL.createObjectURL.',
-      'Notificaciones con deep-linking, alertas Web Push, recuperación de cuenta vía Gmail SMTP y 24 pruebas pasando (6/6 Vitest + 18/18 Jest).',
+      'Comunidad real: muro de publicaciones con fotos y galería sin lag, comentarios optimistas en 0ms, reacciones y mensajería directa dentro de la app.',
+      'Rescate y adopción con corazón: verificación de adoptantes en 3 niveles, seguimiento post-adopción a los 7, 30 y 90 días, avistamientos en cascada (<300 m) para animales heridos y moderación automática ante 3 denuncias.',
+      'Experiencia tipo app nativa (PWA): instalable en celular, notificaciones Web Push con deep-linking directo al reporte o comentario, códigos QR y alertas transaccionales.',
+      'Seguridad de producción (OWASP): login con JWT + refresh tokens revocables, bcrypt (12 rondas), Helmet, CORS estricto, Rate Limiting, RBAC, protección IDOR y bitácora de auditoría inmutable.',
     ],
-    stack: ['Angular 22', 'NestJS 11', 'TypeScript', 'Tailwind v4', 'Signals', 'PostgreSQL', 'Supabase', 'PWA', 'Docker', 'Web Push'],
+    stack: ['Angular 22', 'NestJS 11', 'TypeScript', 'PWA', 'Web Push', 'Signals', 'Tailwind v4', 'PostgreSQL', 'Supabase', 'Docker'],
+    liveUrl: 'https://huellitas-unidas-dh.vercel.app',
+    liveNote: 'El frontend está desplegado y activo en Vercel; la API gratuita en Render puede estar temporalmente pausada por límite mensual de horas.',
     repoUrl: 'https://github.com/HuellitasUnidasDH/FrontHuellitas',
     secondaryRepoUrl: 'https://github.com/Tanquex/Huellitas-DH',
     secondaryRepoLabel: 'Versión v1 (Flask)',
@@ -300,10 +304,11 @@ Desde   : Dolores Hidalgo, Guanajuato
 Enfoque : Full-Stack · Mobile/Wear OS · IA & Datos · Game Dev
 GitHub  : https://github.com/Tanquex (40+ repos públicos desde 2022)`,
   huellitas: `Huellitas Unidas DH — Mi proyecto favorito
-Misión  : Adopción responsable y búsqueda de mascotas en Dolores Hidalgo.
-Impacto : 138 colonias mapeadas, muro vecinal y seguimiento a 7, 30 y 90 días.
-Stack   : Angular 22 PWA + Signals + Tailwind v4 | NestJS 11 + Supabase + OWASP.
-Código  : https://github.com/HuellitasUnidasDH/FrontHuellitas`,
+Propósito : Rescate, adopción responsable y comunidad animal en Dolores Hidalgo.
+Funciones : Publicaciones, comentarios, chat directo, alertas push y seguimiento 7·30·90d.
+Técnico   : PWA en Angular 22 + Signals | API de 17 módulos en NestJS 11 + Supabase (OWASP).
+App web   : https://huellitas-unidas-dh.vercel.app (Render free en pausa temporal)
+Código    : https://github.com/HuellitasUnidasDH/FrontHuellitas`,
   stack: `[Backend]   Java 21, Spring Boot 3.3, NestJS 11, Flask, Keycloak, Docker
 [Frontend]  TypeScript, Angular 22, React, HTML5, CSS Moderno, Tailwind v4
 [Mobile]    Flutter (BLoC/Riverpod), Wear OS, Kotlin Multiplatform, Compose

@@ -423,6 +423,17 @@ function renderSpotlight() {
     .map((h) => `<li>${escapeHtml(h)}</li>`)
     .join('');
 
+  const liveBtnHtml = HUELLITAS_SPOTLIGHT.liveUrl
+    ? `<a class="btn btn--secondary" href="${escapeHtml(HUELLITAS_SPOTLIGHT.liveUrl)}" target="_blank" rel="noopener noreferrer">
+        <span>Abrir app (Vercel)</span>
+        ${ICONS.external}
+      </a>`
+    : '';
+
+  const liveNoteHtml = HUELLITAS_SPOTLIGHT.liveNote
+    ? `<p class="muted" style="font-size: 0.78rem; line-height: 1.45;">${escapeHtml(HUELLITAS_SPOTLIGHT.liveNote)}</p>`
+    : '';
+
   host.innerHTML = `
     <article class="spotlight-card reveal-on-scroll">
       <div class="spotlight-grid">
@@ -454,15 +465,13 @@ function renderSpotlight() {
             <button type="button" class="btn btn--primary" data-open-project="huellitas-unidas">
               Ver arquitectura completa
             </button>
-            <a class="btn btn--secondary" href="${escapeHtml(HUELLITAS_SPOTLIGHT.frontendUrl)}" target="_blank" rel="noopener noreferrer">
+            ${liveBtnHtml}
+            <a class="btn btn--ghost" href="${escapeHtml(HUELLITAS_SPOTLIGHT.frontendUrl)}" target="_blank" rel="noopener noreferrer">
               ${ICONS.github}
-              <span>Frontend PWA</span>
-            </a>
-            <a class="btn btn--ghost" href="${escapeHtml(HUELLITAS_SPOTLIGHT.orgUrl)}" target="_blank" rel="noopener noreferrer">
-              <span>Organización</span>
-              ${ICONS.external}
+              <span>Frontend GitHub</span>
             </a>
           </div>
+          ${liveNoteHtml}
         </div>
       </div>
     </article>
@@ -487,9 +496,14 @@ function openProjectDialog(slug) {
     ? `<img class="dialog-cover" src="${escapeHtml(project.image)}" alt="${escapeHtml(project.imageAlt)}" width="1280" height="720">`
     : '';
 
+  const noteHtml = project.liveNote
+    ? `<p class="muted" style="font-size: 0.82rem; padding: 0.65rem 0.85rem; border-radius: 0.6rem; border: 1px solid var(--border); background-color: var(--surface-elevated);">${escapeHtml(project.liveNote)}</p>`
+    : '';
+
   body.innerHTML = `
     ${coverHtml}
     <p>${escapeHtml(project.summary)}</p>
+    ${noteHtml}
     <div>
       <h2 style="font-size: 1.05rem; margin-block-end: 0.4rem;">Arquitectura</h2>
       <p class="muted" style="font-size: 0.92rem;">${escapeHtml(project.architecture)}</p>
