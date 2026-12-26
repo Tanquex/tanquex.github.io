@@ -28,7 +28,7 @@ export const HUELLITAS_SPOTLIGHT = {
     'Adopción responsable con verificación de adoptantes en 3 niveles, seguimiento post-adopción a 7, 30 y 90 días, avistamientos en cascada (<300 m) para animales heridos y grupos de cuidado compartido.',
     'PWA instalable en Angular 22 + Signals + Web Push, conectada a una API modular de 17 módulos en NestJS 11 + PostgreSQL/Supabase con seguridad OWASP (JWT + refresh tokens revocables, bcrypt, RBAC, protección IDOR, rate limiting y bitácora inmutable).',
   ],
-  liveUrl: 'https://huellitas-unidas-dh.vercel.app',
+  liveUrl: 'https://huellitas-sand.vercel.app',
   liveNote: 'Frontend en Vercel activo. La API gratuita en Render puede estar en pausa temporal por límite mensual de horas.',
   frontendUrl: 'https://github.com/HuellitasUnidasDH/FrontHuellitas',
   orgUrl: 'https://github.com/HuellitasUnidasDH',
@@ -63,7 +63,7 @@ export const PROJECTS = [
       'Seguridad de producción (OWASP): login con JWT + refresh tokens revocables, bcrypt (12 rondas), Helmet, CORS estricto, Rate Limiting, RBAC, protección IDOR y bitácora de auditoría inmutable.',
     ],
     stack: ['Angular 22', 'NestJS 11', 'TypeScript', 'PWA', 'Web Push', 'Signals', 'Tailwind v4', 'PostgreSQL', 'Supabase', 'Docker'],
-    liveUrl: 'https://huellitas-unidas-dh.vercel.app',
+    liveUrl: 'https://huellitas-sand.vercel.app',
     liveNote: 'El frontend está desplegado y activo en Vercel; la API gratuita en Render puede estar temporalmente pausada por límite mensual de horas.',
     repoUrl: 'https://github.com/HuellitasUnidasDH/FrontHuellitas',
     secondaryRepoUrl: 'https://github.com/Tanquex/Huellitas-DH',
@@ -307,7 +307,7 @@ GitHub  : https://github.com/Tanquex (40+ repos públicos desde 2022)`,
 Propósito : Rescate, adopción responsable y comunidad animal en Dolores Hidalgo.
 Funciones : Publicaciones, comentarios, chat directo, alertas push y seguimiento 7·30·90d.
 Técnico   : PWA en Angular 22 + Signals | API de 17 módulos en NestJS 11 + Supabase (OWASP).
-App web   : https://huellitas-unidas-dh.vercel.app (Render free en pausa temporal)
+App web   : https://huellitas-sand.vercel.app (Render free en pausa temporal)
 Código    : https://github.com/HuellitasUnidasDH/FrontHuellitas`,
   stack: `[Backend]   Java 21, Spring Boot 3.3, NestJS 11, Flask, Keycloak, Docker
 [Frontend]  TypeScript, Angular 22, React, HTML5, CSS Moderno, Tailwind v4
